@@ -1,20 +1,82 @@
-// 210-lab-16.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
+#include <iomanip>
+using namespace std;
+
+class Color {
+	int red; //private by default
+	int green;
+	int blue;
+
+public:
+	Color() { //default constructor
+		red = 0;
+		green = 0;
+		blue = 0;
+	}
+
+	Color(int r) { //partial constructor
+		red = r;
+		green = 0;
+		blue = 0;
+	}
+
+	Color(int r, int g, int b) { //parameter constructor
+		red = r;
+		green = g;
+		blue = b;
+	}
+	
+	void print();
+
+	int getRed() const; //accessors
+	int getGreen() const;
+	int getBlue() const;
+
+	void setRed(int); //mutators
+	void setGreen(int);
+	void setBlue(int);
+};
 
 int main()
 {
-    std::cout << "Hello World!\n";
+	Color c1; //creating color objects
+	Color c2(145);
+	Color c3(92, 104, 67);
+
+
+	cout << "   Red   Green   Blue" << endl;
+	cout << "----------------------" << endl;
+
+	c1.print(); //output values
+	c2.print();
+	c3.print();
 }
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
+void Color::print() {
+	cout << setw(6) << red << setw(8) << green
+		<< setw(8) << blue << endl;
+}
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
+int Color::getRed() const {
+	return red;
+}
+
+int Color::getGreen() const {
+	return green;
+}
+
+int Color::getBlue() const {
+	return blue;
+}
+
+void Color::setRed(int red) {
+	this->red = red;
+}
+
+void Color::setGreen(int green) {
+	this->green = green;
+}
+
+void Color::setBlue(int blue) {
+	this->blue = blue;
+}
